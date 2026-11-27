@@ -268,3 +268,4 @@ const server = require('http').createServer({
 server.listen(PORT, () => console.log(`SCORPIO API running on port ${PORT}`));
 require('./lib/reconcilePayments').startPaymentReconciler();
 require('./lib/housekeeping').startHousekeeping();
+require('./lib/backup').startBackups();

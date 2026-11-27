@@ -31,10 +31,10 @@
 // actually needed R2. Lazy require means the rest of the app works fine
 // with R2 simply reporting isConfigured() === false until the package
 // (and the env vars) are actually in place.
-let S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand, getSignedUrl, Upload;
+let S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand, ListObjectsV2Command, DeleteObjectsCommand, getSignedUrl, Upload;
 function loadSdk() {
   if (S3Client) return;
-  ({ S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand } = require('@aws-sdk/client-s3'));
+  ({ S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand, ListObjectsV2Command, DeleteObjectsCommand } = require('@aws-sdk/client-s3'));
   ({ getSignedUrl } = require('@aws-sdk/s3-request-presigner'));
   ({ Upload } = require('@aws-sdk/lib-storage'));
 }
@@ -157,6 +157,36 @@ function keyFromReference(ref) {
   return OWNED_PREFIXES.test(key) && !key.includes('..') ? key : null;
 }
 
+// Same R2 account, different bucket. Used only for private database backups,
+// which must never live in the public media bucket.
+async function uploadStreamToBucket(bucket, key, body, contentType) {
+  if (!isConfigured()) throw new Error('File storage is not configured (R2 env vars missing).');
+  const upload = new Upload({
+    client: getClient(),
+    params: { Bucket: bucket, Key: key, Body: body, ContentType: contentType },
+    queueSize: 2, partSize: 5 * 1024 * 1024, leavePartsOnError: false
+  });
+  await upload.done();
+  return key;
+}
+
+async function listKeys(bucket, prefix) {
+  if (!isConfigured()) throw new Error('File storage is not configured (R2 env vars missing).');
+  const keys = [];
+  let token;
+  do {
+    const page = await getClient().send(new ListObjectsV2Command({ Bucket: bucket, Prefix: prefix, ContinuationToken: token }));
+    for (const item of page.Contents || []) keys.push(item.Key);
+    token = page.IsTruncated ? page.NextContinuationToken : undefined;
+  } while (token);
+  return keys;
+}
+
+async function deleteKeysFromBucket(bucket, keys) {
+  if (!isConfigured() || keys.length === 0) return;
+  await getClient().send(new DeleteObjectsCommand({ Bucket: bucket, Delete: { Objects: keys.map(Key => ({ Key })) } }));
+}
+
 async function deleteObject(key) {
   if (!isConfigured()) return;
   await getClient().send(new DeleteObjectCommand({ Bucket: BUCKET, Key: key }));
@@ -164,5 +194,6 @@ async function deleteObject(key) {
 
 module.exports = {
   isConfigured, uploadBuffer, uploadStream, getObjectStream, getObjectBuffer,
-  publicUrl, getPresignedUrl, deleteObject, keyFromReference
+  publicUrl, getPresignedUrl, deleteObject, keyFromReference,
+  uploadStreamToBucket, listKeys, deleteKeysFromBucket
 };

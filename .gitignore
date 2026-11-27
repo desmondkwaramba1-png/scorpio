@@ -12,3 +12,6 @@ client/dist/
 admin/dist/
 
 *.log
+
+# production secrets for the self-hosted stack
+deploy/.env.production

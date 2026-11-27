@@ -342,6 +342,33 @@ async function main() {
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sessions WHERE user_id = ?').get(hk.userId).n, 1);
   });
 
+  await check('nightly backup uploads a valid gzipped SQLite snapshot to a private bucket and prunes old ones', async () => {
+    const zlib = require('node:zlib');
+    process.env.R2_BUCKET_NAME = 'public-media';
+    process.env.R2_BACKUP_BUCKET = 'private-backups';
+    const uploads = [];
+    const removed = [];
+    storage.uploadStreamToBucket = async (bucket, key, body) => {
+      const chunks = []; for await (const c of body) chunks.push(c);
+      uploads.push({ bucket, key, bytes: zlib.gunzipSync(Buffer.concat(chunks)) });
+    };
+    storage.listKeys = async () => ['db/zimselar-2020-01-01.sqlite.gz', 'db/zimselar-2099-01-01.sqlite.gz', 'db/unrelated.txt'];
+    storage.deleteKeysFromBucket = async (bucket, keys) => { removed.push(...keys); };
+
+    const backup = require('../src/lib/backup');
+    const result = await backup.runBackup(new Date('2026-11-27T10:00:00Z'));
+    assert.equal(result.key, 'db/zimselar-2026-11-27.sqlite.gz');
+    assert.equal(uploads[0].bucket, 'private-backups');
+    assert.equal(uploads[0].bytes.subarray(0, 15).toString(), 'SQLite format 3');
+    assert.deepEqual(removed, ['db/zimselar-2020-01-01.sqlite.gz'], 'only snapshots older than 30 days are pruned');
+
+    process.env.R2_BACKUP_BUCKET = 'public-media';
+    assert.equal(backup.isEnabled(), false, 'refuses to back up into the public media bucket');
+    await assert.rejects(() => backup.runBackup(), /not configured/);
+    delete process.env.R2_BACKUP_BUCKET;
+    assert.equal(backup.isEnabled(), false);
+  });
+
   // ---- in-app document reader -----------------------------------------------
   await check('document stream: access rules, headers, Range, and PDF.js can open it over HTTP', async () => {
     const { PDFDocument } = require('pdf-lib');

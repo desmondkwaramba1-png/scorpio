@@ -154,7 +154,7 @@ export default function CartCheckout() {
             <button className="btn btn--gold btn--block" disabled={status === 'submitting'} type="submit">
               {status === 'submitting' ? 'Sending EcoCash prompt...' : `Pay ${totalPrice}`}
             </button>
-            <p className="muted" style={{ fontSize: '.76rem', textAlign: 'center', marginTop: 10 }}>
+            <p className="muted" style={{ fontSize: '.8rem', textAlign: 'center', marginTop: 10 }}>
               You'll get an EcoCash prompt on your phone to approve this payment. No need to leave this page.
             </p>
           </form>

@@ -145,10 +145,10 @@ export default function Checkout() {
                 <span style={{ color: 'var(--green-glow)' }}>{product.pay_what_you_want && !isFree ? `From ${price}` : price}</span>
               )}
               {product.type === 'serial' && (
-                <span className="muted" style={{ fontSize: '.78rem', fontWeight: 500 }}> once, unlocks every issue</span>
+                <span className="muted" style={{ fontSize: '.82rem', fontWeight: 500 }}> once, unlocks every issue</span>
               )}
               {product.type === 'subscription' && (
-                <span className="muted" style={{ fontSize: '.78rem', fontWeight: 500 }}> /month</span>
+                <span className="muted" style={{ fontSize: '.82rem', fontWeight: 500 }}> /month</span>
               )}
             </p>
           </div>
@@ -224,12 +224,12 @@ export default function Checkout() {
                 : `Buy for ${product.promo_active ? discountedPrice : price}`}
             </button>
             {isFree && (
-              <p className="muted" style={{ fontSize: '.76rem', textAlign: 'center', marginTop: 10 }}>
+              <p className="muted" style={{ fontSize: '.8rem', textAlign: 'center', marginTop: 10 }}>
                 No payment needed, it's yours the moment you click.
               </p>
             )}
             {!isFree && (
-              <p className="muted" style={{ fontSize: '.76rem', textAlign: 'center', marginTop: 10 }}>
+              <p className="muted" style={{ fontSize: '.8rem', textAlign: 'center', marginTop: 10 }}>
                 You'll get an EcoCash prompt on your phone to approve this payment. No need to leave this page.
               </p>
             )}

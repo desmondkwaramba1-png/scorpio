@@ -121,7 +121,7 @@ export default function EngagementBar({ product, onCommentClick }) {
               fontSize: '.88rem', fontWeight: 600, width: '100%', textAlign: 'left'
             }}>
               <FiCheck size={16} /> Copy link
-              <span className="muted" style={{ fontSize: '.72rem', fontWeight: 400, marginLeft: 'auto' }}>for Instagram/TikTok</span>
+              <span className="muted" style={{ fontSize: '.8rem', fontWeight: 400, marginLeft: 'auto' }}>for Instagram/TikTok</span>
             </button>
           </div>
         )}

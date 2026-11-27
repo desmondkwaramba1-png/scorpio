@@ -464,7 +464,7 @@ function OrderRow({ purchase, onResend, onServiceUpdate, currentUserId, autoOpen
                 {{ paid: 'Paid', pending: 'Waiting for payment', failed: 'Payment not completed' }[purchase.payment_status] || purchase.payment_status}
               </span>
               {purchase.payment_status === 'pending' && purchase.payment_reference && (
-                <Link to={`/payment/return?order_id=${purchase.payment_reference}`} style={{ fontSize: '.78rem', fontWeight: 700, color: 'var(--green-glow)' }}>
+                <Link to={`/payment/return?order_id=${purchase.payment_reference}`} style={{ fontSize: '.82rem', fontWeight: 700, color: 'var(--green-glow)' }}>
                   Check payment
                 </Link>
               )}

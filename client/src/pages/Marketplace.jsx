@@ -339,7 +339,7 @@ function BlogPostCard({ post }) {
       </div>
       <div className="compact-card__body">
         <p className="compact-card__title">{post.title}</p>
-        <p className="muted" style={{ fontSize: '.78rem' }}>{formatBlogDate(post.published_at)}</p>
+        <p className="muted" style={{ fontSize: '.82rem' }}>{formatBlogDate(post.published_at)}</p>
       </div>
     </Link>
   );

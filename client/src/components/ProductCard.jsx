@@ -10,6 +10,10 @@ import { formatMoney } from '../lib/money';
 import { CATEGORY_LABELS } from '../lib/categories.js';
 import { shareOrCopy } from '../lib/share';
 
+// Only the delivery patterns that differ from a plain one-time download get a
+// label; a regular "single" product is already described by its category.
+const TYPE_LABELS = { serial: 'Series', subscription: 'Subscription', service: 'Service' };
+
 // A "Buy now" / "Add to cart" button pointed at your own product is
 // nonsensical (the backend blocks it too), so those get swapped for an
 // "Edit listing" shortcut. Ownership is worked out from the logged-in
@@ -87,9 +91,6 @@ export default function ProductCard({ product, isOwner = false }) {
         {p.creator_avatar && (
           <div className="product-card__watermark" style={{ backgroundImage: `url(${p.creator_avatar})` }} />
         )}
-        {p.category && CATEGORY_LABELS[p.category] && (
-          <span className="product-card__category">{CATEGORY_LABELS[p.category]}</span>
-        )}
         {p.promo_active && (
           <span className="product-card__category" style={{ left: 'auto', right: 10, background: 'var(--gold)', color: 'var(--green-dark)' }}>
             {p.discount_percent}% off
@@ -97,6 +98,11 @@ export default function ProductCard({ product, isOwner = false }) {
         )}
       </div>
       <div className="product-card__body">
+        {(CATEGORY_LABELS[p.category] || TYPE_LABELS[p.type]) && (
+          <p className="product-card__tag">
+            {[CATEGORY_LABELS[p.category], TYPE_LABELS[p.type]].filter(Boolean).join(' · ')}
+          </p>
+        )}
         <p className="product-card__title">{p.title}</p>
         <div className="product-card__meta">
           <Link to={`/@${p.creator_handle}`} className="product-card__creator" onClick={e => e.stopPropagation()}>
@@ -162,12 +168,12 @@ export default function ProductCard({ product, isOwner = false }) {
           )}
           <Link to={productUrl} onClick={e => e.stopPropagation()} style={{
             display: 'inline-flex', alignItems: 'center', gap: 5,
-            color: 'var(--muted)', fontSize: '.78rem', fontWeight: 600
+            color: 'var(--muted)', fontSize: '.82rem', fontWeight: 600
           }}>
             <FiEye size={12} /> View
           </Link>
         </div>
-        {cartError && <p className="error-text" style={{ fontSize: '.76rem', marginTop: 6 }}>{cartError}</p>}
+        {cartError && <p className="error-text" style={{ fontSize: '.8rem', marginTop: 6 }}>{cartError}</p>}
 
         <div className="product-card__engagement">
           <button onClick={toggleLike} className={liked ? 'is-active' : ''}>

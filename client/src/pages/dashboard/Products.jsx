@@ -86,15 +86,15 @@ export default function Products() {
                 <p className="mono product-card__price">{formatMoney(p.price_minor, p.currency)}</p>
 
                 {p.type === 'service' ? (
-                  <p className="muted" style={{ fontSize: '.78rem', marginTop: 4, display: 'flex', alignItems: 'center', gap: 5 }}>
+                  <p className="muted" style={{ fontSize: '.82rem', marginTop: 4, display: 'flex', alignItems: 'center', gap: 5 }}>
                     <FiClock size={11} /> {p.delivery_days ? `${p.delivery_days}-day delivery` : 'Service'}
                   </p>
                 ) : p.total_keys > 0 ? (
-                  <p className="muted" style={{ fontSize: '.78rem', marginTop: 4, display: 'flex', alignItems: 'center', gap: 5 }}>
+                  <p className="muted" style={{ fontSize: '.82rem', marginTop: 4, display: 'flex', alignItems: 'center', gap: 5 }}>
                     <FiKey size={11} /> {p.unclaimed_keys} of {p.total_keys} keys left
                   </p>
                 ) : p.quantity_limit !== null && (
-                  <p className="muted" style={{ fontSize: '.78rem', marginTop: 4 }}>{p.quantity_sold}/{p.quantity_limit} sold</p>
+                  <p className="muted" style={{ fontSize: '.82rem', marginTop: 4 }}>{p.quantity_sold}/{p.quantity_limit} sold</p>
                 )}
               </div>
             </Link>

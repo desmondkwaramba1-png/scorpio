@@ -121,7 +121,7 @@ export default function BlogPost() {
             background: post.featured_product_cover ? `url(${post.featured_product_cover}) center/cover` : 'var(--green-tint)'
           }} />
           <div style={{ minWidth: 0, flex: 1 }}>
-            <p className="muted" style={{ fontSize: '.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.04em', marginBottom: 4 }}>Want this?</p>
+            <p className="muted" style={{ fontSize: '.82rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.04em', marginBottom: 4 }}>Want this?</p>
             <p style={{ fontWeight: 600 }}>{post.featured_product_title}</p>
           </div>
           <FiArrowRight size={18} style={{ flexShrink: 0, color: 'var(--muted)' }} />

@@ -97,7 +97,7 @@ export default function DashboardHome() {
           <span className="stat-tile__value">
             {productCount}
             {typeof productCount === 'number' && typeof publishedCount === 'number' && productCount > publishedCount && (
-              <span className="muted" style={{ fontSize: '.7rem', fontWeight: 500 }}> ({productCount - publishedCount} draft{productCount - publishedCount === 1 ? '' : 's'})</span>
+              <span className="muted" style={{ fontSize: '.8rem', fontWeight: 500 }}> ({productCount - publishedCount} draft{productCount - publishedCount === 1 ? '' : 's'})</span>
             )}
           </span>
         </div>

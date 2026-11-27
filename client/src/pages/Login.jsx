@@ -276,7 +276,7 @@ export default function Login() {
                   <FcGoogle size={18} /> Continue with Google
                 </a>
               </div>
-              <p className="muted" style={{ fontSize: '.78rem', textAlign: 'center', marginTop: -10 }}>
+              <p className="muted" style={{ fontSize: '.82rem', textAlign: 'center', marginTop: -10 }}>
                 Continuing means you'll be asked to agree to the <Link to="/terms" target="_blank" style={{ color: 'var(--green)' }}>terms</Link> on your first visit.
               </p>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '20px 0', color: 'var(--muted)', fontSize: '.8rem' }}>

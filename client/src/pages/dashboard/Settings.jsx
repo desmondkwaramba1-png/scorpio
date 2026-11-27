@@ -130,7 +130,7 @@ export default function Settings() {
                 <span className="settings-row__label">Email</span>
                 <span className="settings-row__value" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                   {user?.email}
-                  <span className={`badge ${user?.email_verified_at ? 'badge--green' : 'badge--neutral'}`} style={{ fontSize: '.68rem' }}>
+                  <span className={`badge ${user?.email_verified_at ? 'badge--green' : 'badge--neutral'}`} style={{ fontSize: '.76rem' }}>
                     {user?.email_verified_at ? 'Verified' : 'Unverified'}
                   </span>
                 </span>

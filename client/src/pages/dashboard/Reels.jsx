@@ -138,7 +138,7 @@ export default function Reels() {
                 {r.product_title && <p className="reel-manage-card__product">Linked: {r.product_title}</p>}
                 {r.caption && <p className="reel-manage-card__caption">{r.caption}</p>}
                 <div className="reel-manage-card__footer">
-                  <span className="muted" style={{ fontSize: '.78rem', display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <span className="muted" style={{ fontSize: '.82rem', display: 'flex', alignItems: 'center', gap: 4 }}>
                     <FiEye size={12} /> {r.view_count}
                   </span>
                   <button onClick={() => remove(r.id)} disabled={deletingId === r.id} className="btn btn--ghost btn--sm">

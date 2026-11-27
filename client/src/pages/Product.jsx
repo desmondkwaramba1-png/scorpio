@@ -59,7 +59,7 @@ function IssueRow({ iss, focused }) {
       }}>
         <div style={{ minWidth: 0 }}>
           <p style={{ fontWeight: 600, fontSize: '.9rem' }}>Issue {iss.issue_number}: {iss.title}</p>
-          <p className="muted" style={{ fontSize: '.78rem' }}>{new Date(iss.published_at).toLocaleDateString()}</p>
+          <p className="muted" style={{ fontSize: '.82rem' }}>{new Date(iss.published_at).toLocaleDateString()}</p>
         </div>
         <span className="muted" style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: '.82rem', flexShrink: 0 }}>
           <FiLock size={12} /> Locked
@@ -81,7 +81,7 @@ function IssueRow({ iss, focused }) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
         <div style={{ minWidth: 0 }}>
           <p style={{ fontWeight: 600, fontSize: '.9rem' }}>Issue {iss.issue_number}: {iss.title}</p>
-          <p className="muted" style={{ fontSize: '.78rem' }}>{new Date(iss.published_at).toLocaleDateString()}</p>
+          <p className="muted" style={{ fontSize: '.82rem' }}>{new Date(iss.published_at).toLocaleDateString()}</p>
         </div>
         <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
           {isExternal ? (
@@ -542,11 +542,11 @@ export default function Product() {
                   <span style={{ color: 'var(--green-glow)' }}>{product.pay_what_you_want ? `From ${price}` : price}</span>
                 )}
                 {product.type === 'serial' && (
-                  <span className="muted" style={{ fontSize: '.78rem', fontWeight: 500 }}> once, unlocks every issue</span>
+                  <span className="muted" style={{ fontSize: '.82rem', fontWeight: 500 }}> once, unlocks every issue</span>
                 )}
               </p>
               {product.promo_active && product.discount_limit && (
-                <p className="muted" style={{ fontSize: '.78rem', marginTop: 2 }}>
+                <p className="muted" style={{ fontSize: '.82rem', marginTop: 2 }}>
                   {Math.max(0, product.discount_limit - product.discount_claimed)} of {product.discount_limit} spots left at this price
                 </p>
               )}

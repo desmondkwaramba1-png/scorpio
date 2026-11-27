@@ -107,7 +107,7 @@ export default function Subscriptions() {
                 <div style={{ textAlign: 'right', flexShrink: 0 }}>
                   <p className="mono" style={{ fontWeight: 600 }}>{formatMoney(s.price_minor, s.currency)}/mo</p>
                   <span className={`badge ${label.className}`}>{label.text}</span>
-                  <p className="muted" style={{ fontSize: '.78rem', marginTop: 2 }}>
+                  <p className="muted" style={{ fontSize: '.82rem', marginTop: 2 }}>
                     {s.status === 'active' ? `Renews ${formatDate(s.current_period_end)}` : `Ended ${formatDate(s.current_period_end)}`}
                   </p>
                 </div>

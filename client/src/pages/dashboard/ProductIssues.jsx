@@ -168,7 +168,7 @@ export default function ProductIssues() {
             }}>
               <div style={{ minWidth: 0 }}>
                 <p style={{ fontWeight: 600, fontSize: '.9rem' }}>Issue {iss.issue_number}: {iss.title}</p>
-                <p className="muted" style={{ fontSize: '.78rem' }}>{new Date(iss.published_at).toLocaleDateString()}</p>
+                <p className="muted" style={{ fontSize: '.82rem' }}>{new Date(iss.published_at).toLocaleDateString()}</p>
               </div>
               <button type="button" onClick={() => removeIssue(iss.id)} className="btn btn--ghost btn--sm" title="Remove issue">
                 <FiX size={14} />
